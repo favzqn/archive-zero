@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* ARCHIVE.ZERO design tokens — dark archival museum palette (PRD §11.2) */
+:root {
+  --background: #111210;
+  --surface: #1a1b18;
+  --surface-raised: #22231f;
+  --foreground: #e8e5dc;
+  --muted: #9a9a8f;
+  --line: #2c2d28;
+  --gold: #c7a66a;
+  --unix: #9fb58a;
+  --mainframe: #d5a65d;
+  --web: #8dafc8;
+  --danger: #c97b6a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-gold: var(--gold);
+  --color-unix: var(--unix);
+  --color-mainframe: var(--mainframe);
+  --color-web: var(--web);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-plex-sans);
+  --font-mono: var(--font-plex-mono);
+  --font-display: var(--font-instrument);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--gold) 40%, transparent);
+}
+
+/* Focus visibility for keyboard navigation (PRD §12) */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Thin archival scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}

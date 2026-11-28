@@ -1,0 +1,36 @@
+{
+  "packages": [
+    "gnucobol",
+    "gcc"
+  ],
+  "files": [
+    "binutils-2.45.1-r1.apk",
+    "cjson-1.7.19-r1.apk",
+    "db-5.3.28-r7.apk",
+    "gcc-15.2.0-r5.apk",
+    "gmp-6.3.0-r4.apk",
+    "gmp-dev-6.3.0-r4.apk",
+    "gnucobol-3.2-r0.apk",
+    "isl26-0.26-r2.apk",
+    "jansson-2.15.0-r0.apk",
+    "libatomic-15.2.0-r5.apk",
+    "libcob4-3.2-r0.apk",
+    "libgcc-15.2.0-r5.apk",
+    "libgcc-static-15.2.0-r5.apk",
+    "libgmpxx-6.3.0-r4.apk",
+    "libgomp-15.2.0-r5.apk",
+    "libintl-1.0-r0.apk",
+    "libncursesw-6.6_p20260516-r0.apk",
+    "libstdc++-15.2.0-r5.apk",
+    "libxml2-2.13.9-r5.apk",
+    "mpc1-1.3.1-r1.apk",
+    "mpfr4-4.2.2-r0.apk",
+    "musl-1.2.6-r3.apk",
+    "musl-dev-1.2.6-r3.apk",
+    "ncurses-terminfo-base-6.6_p20260516-r0.apk",
+    "pkgconf-2.5.1-r0.apk",
+    "xz-libs-5.8.4-r0.apk",
+    "zlib-1.4-r0.apk",
+    "zstd-libs-1.6.0-r1.apk"
+  ]
+}
