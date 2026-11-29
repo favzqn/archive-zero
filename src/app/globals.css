@@ -12,6 +12,7 @@
   --unix: #9fb58a;
   --mainframe: #d5a65d;
   --web: #8dafc8;
+  --data: #a89bb8;
   --danger: #c97b6a;
 }
 
@@ -26,6 +27,7 @@
   --color-unix: var(--unix);
   --color-mainframe: var(--mainframe);
   --color-web: var(--web);
+  --color-data: var(--data);
   --color-danger: var(--danger);
   --font-sans: var(--font-plex-sans);
   --font-mono: var(--font-plex-mono);

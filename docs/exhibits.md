@@ -1,6 +1,6 @@
 # Exhibits reference
 
-Three MVP exhibits, all on Alpine 3.24.4 (Linux 7.3.4 aarch64 via Unkernel).
+Four MVP exhibits, all on Alpine 3.24.4 (Linux 7.3.4 aarch64 via Unkernel).
 Content lives in `src/content/exhibits/*.ts` and is zod-validated at load.
 
 ## EXHIBIT 001 — The Unix Machine (`unix-machine`)
@@ -59,6 +59,27 @@ Content lives in `src/content/exhibits/*.ts` and is zod-validated at load.
      both pages served live
 - **Preview**: workstation *Preview* tab → `/vm/<vmId>/8000/` → service worker
   relay → `vm.fetch()` → guest loopback
+
+## EXHIBIT 004 — The Relational Model (`relational-model`)
+
+- **Era**: The Data Age (1970–1990-inspired) · **Difficulty**: intermediate · **~40 min**
+- **Runtime**: Alpine, 512 MiB, offline package `sqlite` (5 .apk files, ~2.5 MB),
+  data disk `az-relational-model`, no guest network
+- **Setup** generates `~/db/customers.csv` (5 fictional customers) and
+  `~/db/orders.csv` (12 fictional orders; totals: 10001 = 37500, 10002 = 72700,
+  10003 = 120000, 10004 = 23800, 10005 = 41000; grand total 295000)
+- **Missions**
+  1. `db-001` First query: create table, `.import` the CSV; validator runs
+     `SELECT COUNT(*)` against the visitor's database and expects `^5$`
+  2. `db-002` Schema and constraints: PRIMARY KEY / NOT NULL / CHECK; validator
+     checks `.schema` for the clauses and probes that a `-1` balance insert exits 1
+  3. `db-003` The join: `top-customers.sql` must contain `JOIN`; validator runs
+     it and expects `ZENITH TEXTILES|120000`
+  4. `db-004` Aggregates: `report.sql` must contain `GROUP BY`; validator runs
+     it and expects `10001|37500` and `10003|120000`
+  5. `db-005` Sales report: `sales.txt` must contain `TOTAL` and `295000`
+- **Labeled as a modern recreation**: SQLite teaches Codd's model; it is not
+  IBM System R
 
 ## Validation strategies
 

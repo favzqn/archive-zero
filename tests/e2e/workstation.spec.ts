@@ -58,7 +58,7 @@ test.describe("museum pages", () => {
   test("archive lists three filterable exhibits", async ({ page }) => {
     await page.goto("/archive");
     await expect(page.getByRole("heading", { name: "The Archive" })).toBeVisible();
-    await expect(page.getByTestId("exhibit-grid").locator("li")).toHaveCount(3);
+    await expect(page.getByTestId("exhibit-grid").locator("li")).toHaveCount(4);
     await page.getByPlaceholder("unix, cobol, http…").fill("cobol");
     await expect(page.getByTestId("exhibit-grid").locator("li")).toHaveCount(1);
     await expect(page.getByTestId("exhibit-grid").locator("li")).toContainText("Mainframe Ledger");
@@ -202,5 +202,24 @@ test.describe("exhibit toolchains — real installs", () => {
     await page.getByRole("button", { name: "Preview" }).click();
     const frame = page.frameLocator('[data-testid="preview-frame"]');
     await expect(frame.locator("h1")).toHaveText("GUEST-SITE", { timeout: 30_000 });
+  });
+
+  test("relational model: sqlite installs and the first mission validates", async ({
+    page,
+  }) => {
+    test.setTimeout(300_000);
+    await page.goto("/exhibits/relational-model/workstation");
+    await launchAndWait(page);
+    await typeCommand(page, "sqlite3 --version");
+    await waitForTerm(page, "3.53", 30_000);
+
+    // Mission db-001: create the table, import the CSV, then let the mission
+    // engine query the visitor's database (expects exactly 5 rows).
+    await typeCommand(page, "cd ~/db && sqlite3 store.db 'CREATE TABLE customers (id TEXT, name TEXT);'");
+    await typeCommand(page, "sqlite3 store.db '.mode csv' '.import customers.csv customers'");
+    await page.getByTestId("check-mission").click();
+    await expect(page.getByTestId("validation-result")).toContainText("Mission complete", {
+      timeout: 30_000,
+    });
   });
 });

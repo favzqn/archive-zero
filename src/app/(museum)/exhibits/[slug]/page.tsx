@@ -8,6 +8,7 @@ const accentText: Record<string, string> = {
   unix: "text-unix",
   mainframe: "text-mainframe",
   web: "text-web",
+  data: "text-data",
 };
 
 export function generateStaticParams() {

@@ -6,12 +6,14 @@ const accentRing: Record<string, string> = {
   unix: "border-unix/40 hover:border-unix",
   mainframe: "border-mainframe/40 hover:border-mainframe",
   web: "border-web/40 hover:border-web",
+  data: "border-data/40 hover:border-data",
 };
 
 const accentText: Record<string, string> = {
   unix: "text-unix",
   mainframe: "text-mainframe",
   web: "text-web",
+  data: "text-data",
 };
 
 const steps = [

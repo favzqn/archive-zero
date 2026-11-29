@@ -29,6 +29,18 @@ const rawEras: Era[] = [
     exhibitIds: ["exh-unix"],
   },
   {
+    id: "era-data",
+    slug: "data-age",
+    title: "The Data Age",
+    startYear: 1970,
+    endYear: 1990,
+    description:
+      "Codd's relational model turned data into something you query instead of parse. SQL, tables and constraints ran the same idea for fifty years.",
+    introduction:
+      "In 1970 Edgar F. Codd published a model that separated what data meant from how it was stored: relations (tables), tuples (rows), attributes (columns) and a declarative query language. IBM built System R through the 1970s, SQL appeared in 1974, and by the 1980s relational databases ran inventories, ledgers and airline seats on machines worldwide. Constraints moved integrity checks into the schema itself, and the same tables could back a batch report today and an interactive session tomorrow.",
+    exhibitIds: ["exh-relational"],
+  },
+  {
     id: "era-web",
     slug: "early-web",
     title: "The Early Internet",

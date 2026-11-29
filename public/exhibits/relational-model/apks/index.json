@@ -1,0 +1,12 @@
+{
+  "packages": [
+    "sqlite"
+  ],
+  "files": [
+    "libncursesw-6.6_p20260516-r0.apk",
+    "musl-1.2.6-r3.apk",
+    "ncurses-terminfo-base-6.6_p20260516-r0.apk",
+    "readline-8.3.3-r1.apk",
+    "sqlite-3.53.4-r0.apk"
+  ]
+}

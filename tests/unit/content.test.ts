@@ -5,10 +5,10 @@ import { timeline } from "@/content/timeline";
 import { ExhibitSchema, MissionSchema } from "@/types/models";
 
 describe("content", () => {
-  it("has three available exhibits with unique slugs and ids", () => {
-    expect(exhibits).toHaveLength(3);
-    expect(new Set(exhibits.map((e) => e.slug)).size).toBe(3);
-    expect(new Set(exhibits.map((e) => e.id)).size).toBe(3);
+  it("has four available exhibits with unique slugs and ids", () => {
+    expect(exhibits).toHaveLength(4);
+    expect(new Set(exhibits.map((e) => e.slug)).size).toBe(4);
+    expect(new Set(exhibits.map((e) => e.id)).size).toBe(4);
     expect(exhibits.every((e) => e.status === "available")).toBe(true);
   });
 

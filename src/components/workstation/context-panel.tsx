@@ -169,17 +169,35 @@ export function ContextPanel({ exhibit, onCheck }: Props) {
 
 /** Render `code spans` inside instruction text. */
 function renderInlineCode(text: string): React.ReactNode {
-  const parts = text.split(/(`[^`]+`)/g);
-  return parts.map((part, i) =>
-    part.startsWith("`") && part.endsWith("`") && part.length > 2 ? (
-      <code
-        key={i}
-        className="rounded-none border border-line bg-background px-1.5 py-0.5 font-mono text-[11px] text-gold"
-      >
-        {part.slice(1, -1)}
-      </code>
-    ) : (
-      <span key={i}>{part}</span>
-    ),
-  );
+  const blocks = text.split(/(```[\s\S]*?```)/g);
+  return blocks.map((block, i) => {
+    if (block.startsWith("```") && block.endsWith("```") && block.length > 6) {
+      const body = block.slice(3, -3).replace(/^[a-z]+\n/, "");
+      return (
+        <pre
+          key={i}
+          className="mt-2 overflow-x-auto border border-line bg-background p-3 font-mono text-[11px] leading-relaxed text-foreground"
+        >
+          {body.trim()}
+        </pre>
+      );
+    }
+    const parts = block.split(/(`[^`]+`)/g);
+    return (
+      <span key={i}>
+        {parts.map((part, j) =>
+          part.startsWith("`") && part.endsWith("`") && part.length > 2 ? (
+            <code
+              key={j}
+              className="border border-line bg-background px-1.5 py-0.5 font-mono text-[11px] text-gold"
+            >
+              {part.slice(1, -1)}
+            </code>
+          ) : (
+            <span key={j}>{part}</span>
+          ),
+        )}
+      </span>
+    );
+  });
 }

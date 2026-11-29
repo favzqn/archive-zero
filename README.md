@@ -2,7 +2,7 @@
 
 **Explore the machines that built the digital world.**
 
-ARCHIVE.ZERO is an interactive computing museum. Three exhibits, each one a
+ARCHIVE.ZERO is an interactive computing museum. Four exhibits, each one a
 working Linux environment that boots in your browser through
 [Unkernel](https://github.com/pithings/unkernel) (a real Linux kernel compiled
 to WebAssembly), paired with the history behind the technology.
@@ -12,6 +12,7 @@ to WebAssembly), paired with the history behind the technology.
 | **The Unix Machine** | Navigate a real filesystem, chain pipes, send signals to processes |
 | **The Mainframe Ledger** | Write, compile and run COBOL: fixed-width records, ledgers, overnight batches |
 | **The Birth of the Web** | Hand-write HTML, serve it with Python's HTTP server, inspect requests with curl, preview the live site through a vsock bridge |
+| **The Relational Model** | Create a database with SQLite, enforce constraints, join and aggregate tables, export a report |
 
 Every command executes as a real Linux binary on your device. There is no
 account system, no backend, and no simulated terminal. Progress stays in your

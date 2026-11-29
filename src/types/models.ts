@@ -123,7 +123,7 @@ export const ExhibitSchema = z.object({
   missions: z.array(MissionSchema),
   references: z.array(HistoricalReferenceSchema),
   status: z.enum(["available", "coming-soon"]),
-  accent: z.enum(["unix", "mainframe", "web"]),
+  accent: z.enum(["unix", "mainframe", "web", "data"]),
 });
 export type Exhibit = z.infer<typeof ExhibitSchema>;
 
