@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { exhibits, exhibitBySlug } from "@/content/exhibits";
 import { eraById } from "@/content/eras";
@@ -25,7 +26,23 @@ export async function generateMetadata({
   return { title: exhibit.title, description: exhibit.description };
 }
 
-export default async function ExhibitPage({ params }: PageProps<"/exhibits/[slug]">) {
+/* URL params are awaited inside Suspense: Next 16 PPR flags params accessed
+   outside a boundary because it blocks instant navigation (URL data streams). */
+export default function ExhibitPage({ params }: PageProps<"/exhibits/[slug]">) {
+  return (
+    <Suspense
+      fallback={
+        <div className="mx-auto max-w-4xl px-6 py-16 font-mono text-xs text-muted">
+          loading exhibit…
+        </div>
+      }
+    >
+      <ExhibitRoute params={params} />
+    </Suspense>
+  );
+}
+
+async function ExhibitRoute({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const exhibit = exhibitBySlug(slug);
   if (!exhibit) notFound();
