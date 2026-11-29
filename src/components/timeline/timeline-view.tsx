@@ -43,7 +43,7 @@ export function TimelineView({ milestones }: { milestones: TimelineMilestone[] }
                   <span className={`text-sm ${active ? "text-foreground" : "text-muted"}`}>
                     {m.title}
                   </span>
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-muted/70">
+                  <span className="font-mono text-[10px] text-muted/70">
                     {kindLabel[m.kind]}
                   </span>
                 </span>
@@ -60,7 +60,7 @@ export function TimelineView({ milestones }: { milestones: TimelineMilestone[] }
       >
         {selected && (
           <>
-            <p className="font-mono text-xs uppercase tracking-widest text-gold">
+            <p className="font-mono text-xs text-gold">
               {selected.year} · {kindLabel[selected.kind]}
             </p>
             <h2 className="mt-3 font-display text-2xl text-foreground">{selected.title}</h2>

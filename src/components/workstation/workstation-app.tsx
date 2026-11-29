@@ -138,7 +138,7 @@ function WorkstationInner({ exhibit }: { exhibit: Exhibit }) {
         } else {
           setValidation({
             kind: "fail",
-            text: `Not yet — checked against the live guest:\n• ${result.failures.join("\n• ")}`,
+            text: `Not yet. Checked against the live guest:\n• ${result.failures.join("\n• ")}`,
           });
         }
       } catch (e) {
@@ -170,7 +170,7 @@ function WorkstationInner({ exhibit }: { exhibit: Exhibit }) {
         >
           ← {exhibit.title}
         </Link>
-        <span className="hidden font-mono text-[10px] uppercase tracking-widest text-muted sm:inline">
+        <span className="hidden font-mono text-[10px] text-muted sm:inline">
           workstation
         </span>
         <div className="ml-auto flex items-center gap-2 font-mono text-[11px]" role="status" aria-live="polite">
@@ -182,7 +182,7 @@ function WorkstationInner({ exhibit }: { exhibit: Exhibit }) {
                 : status.state === "error"
                   ? "bg-danger"
                   : busy
-                    ? "animate-pulse bg-gold"
+                    ? "bg-gold"
                     : "bg-muted"
             }`}
           />
@@ -244,7 +244,7 @@ function WorkstationInner({ exhibit }: { exhibit: Exhibit }) {
                 <TerminalPanel key={terminalKey} runtime={rt} />
               ) : busy ? (
                 <div className="flex h-full flex-col items-center justify-center gap-4 px-8 text-center">
-                  <p className="font-mono text-xs uppercase tracking-[0.3em] text-gold">
+                  <p className="font-mono text-xs text-gold">
                     {status.state}
                   </p>
                   <p className="text-sm text-muted">{status.message}</p>
@@ -267,7 +267,7 @@ function WorkstationInner({ exhibit }: { exhibit: Exhibit }) {
                     </div>
                   ) : null}
                   <p className="font-mono text-[11px] text-muted/70">
-                    Real progress only — no fake percentages.
+                    Real byte counts from the kernel, no estimates.
                   </p>
                 </div>
               ) : (

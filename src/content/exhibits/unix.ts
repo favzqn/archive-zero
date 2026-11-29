@@ -29,7 +29,7 @@ const missions: MissionInput[] = [
     id: "unix-001",
     title: "Welcome to the Machine",
     description:
-      "Find out where you are, who you are, and what this machine is — then record your findings in a file.",
+      "Find out where you are, who you are, and what this machine is, then record your findings in a file.",
     difficulty: "beginner",
     estimatedMinutes: 5,
     instructions: [
@@ -53,7 +53,7 @@ const missions: MissionInput[] = [
       { type: "file", configuration: { path: "/home/user/exhibit-01/notes.txt", contains: "/home/user" } },
     ],
     completionMessage:
-      "You oriented yourself in a live filesystem and captured command output into a file — the two instincts every Unix session starts with.",
+      "You found your place in a live filesystem and wrote command output to a file. Every Unix session starts there.",
   },
   {
     id: "unix-002",
@@ -67,7 +67,7 @@ const missions: MissionInput[] = [
       "Create a file with some content, e.g. `echo \"quarterly report\" > report.txt`.",
       "Create a subdirectory `mkdir projects`.",
       "Copy the file: `cp report.txt projects/report-copy.txt`.",
-      "Move the original: `mv report.txt projects/final.txt` — the original must no longer exist at the top level.",
+      "Move the original: `mv report.txt projects/final.txt`. The original must no longer exist at the top level.",
       "Verify with `find ~/exhibit-02 -type f`.",
     ],
     learningObjectives: [
@@ -85,7 +85,7 @@ const missions: MissionInput[] = [
       { type: "file", configuration: { path: "/home/user/exhibit-02/report.txt", absent: true } },
     ],
     completionMessage:
-      "You manipulated the filesystem with intent — copy, move, and the difference between them is now muscle memory.",
+      "You copied and moved files through a directory tree. The difference between cp and mv is muscle memory now.",
   },
   {
     id: "unix-003",
@@ -96,9 +96,9 @@ const missions: MissionInput[] = [
     estimatedMinutes: 7,
     instructions: [
       "Create `~/exhibit-03/greet.sh` containing a shebang and a print, e.g.: `#!/bin/sh` then `echo \"GREETINGS FROM UNIX\"`.",
-      "Inspect its permissions with `ls -l` — note the missing `x` bits.",
+      "Inspect its permissions with `ls -l` and note the missing `x` bits.",
       "Make it executable: `chmod +x ~/exhibit-03/greet.sh`.",
-      "Run it by path: `~/exhibit-03/greet.sh` (no `sh` prefix — the kernel uses the shebang).",
+      "Run it by path: `~/exhibit-03/greet.sh` (no `sh` prefix; the kernel reads the shebang).",
       "Compare `ls -l` before and after; the `x` bit is what lets the kernel execute a file.",
     ],
     learningObjectives: [
@@ -108,7 +108,7 @@ const missions: MissionInput[] = [
     ],
     hints: [
       { level: 1, content: "A file needs the execute bit for *someone* to run it as a program. `chmod +x` adds it for all." },
-      { level: 2, content: "The first line must be `#!/bin/sh` — without it the kernel refuses to execute your script directly." },
+      { level: 2, content: "The first line must be `#!/bin/sh`. Without it the kernel refuses to execute your script directly." },
     ],
     validation: [
       { type: "file", configuration: { path: "/home/user/exhibit-03/greet.sh", contains: "GREETINGS FROM UNIX" } },
@@ -127,9 +127,9 @@ const missions: MissionInput[] = [
     instructions: [
       "A log file was generated for you at `~/exhibit-04/app.log`. Look at it: `head ~/exhibit-04/app.log`, then `wc -l`.",
       "It mixes ERROR, WARN and INFO lines. Your question: **which five ERROR types occur most often?**",
-      "Extract just the ERROR types: `grep ERROR ~/exhibit-04/app.log | awk '{print $2}'`.",
+      "Extract only the ERROR types: `grep ERROR ~/exhibit-04/app.log | awk '{print $2}'`.",
       "Count and sort them: pipe into `sort | uniq -c | sort -rn`.",
-      "Keep the top five with `head -5`, strip the counts with `awk '{print $2}'`, and write the result to `~/exhibit-04/top-errors.txt` — exactly five lines, one type per line, no header.",
+      "Keep the top five with `head -5`, strip the counts with `awk '{print $2}'`, and write the result to `~/exhibit-04/top-errors.txt`: exactly five lines, one type per line, no header.",
       "Verify: `sort -u ~/exhibit-04/top-errors.txt | wc -l` must print 5.",
     ],
     learningObjectives: [
@@ -150,7 +150,7 @@ const missions: MissionInput[] = [
       { type: "output", configuration: { command: "sh", args: ["-c", "sort -u /home/user/exhibit-04/top-errors.txt | wc -l"], pattern: "5" } },
     ],
     completionMessage:
-      "You built a pipeline — five tools, one question, zero custom code. That is the Unix philosophy operating on real data.",
+      "Five tools, one pipeline, no custom code: grep, awk, sort, uniq and head answered the question.",
   },
   {
     id: "unix-005",
@@ -160,11 +160,11 @@ const missions: MissionInput[] = [
     difficulty: "intermediate",
     estimatedMinutes: 8,
     instructions: [
-      "Start a long-running process in the background: `sleep 300 &` — the shell prints its job and PID.",
+      "Start a long-running process in the background: `sleep 300 &`. The shell prints its job and PID.",
       "Capture the PID: `sleep 300 & echo $! > ~/exhibit-05/pid.txt` (if you already started one, record that PID with `pgrep sleep`).",
-      "Inspect it: `ps` — find your sleep in the process table. Note the PID column.",
+      "Inspect it with `ps`: find your sleep in the process table and note the PID column.",
       "Confirm the PID is numeric: `cat ~/exhibit-05/pid.txt`.",
-      "Terminate it safely: `kill $(cat ~/exhibit-05/pid.txt)` — the default SIGTERM asks the process to exit.",
+      "Terminate it safely: `kill $(cat ~/exhibit-05/pid.txt)`. The default SIGTERM asks the process to exit.",
       "Verify it is gone: `ps` again, or `kill -0 $(cat ~/exhibit-05/pid.txt)` which fails once the process is dead.",
     ],
     learningObjectives: [
@@ -174,7 +174,7 @@ const missions: MissionInput[] = [
     ],
     hints: [
       { level: 1, content: "`$!` is the PID of the most recent background job. `kill -0 PID` tests existence without sending a real signal." },
-      { level: 2, content: "After a successful kill, `kill -0 $(cat ~/exhibit-05/pid.txt)` returns non-zero — no such process." },
+      { level: 2, content: "After a successful kill, `kill -0 $(cat ~/exhibit-05/pid.txt)` returns non-zero: no such process." },
     ],
     validation: [
       { type: "file", configuration: { path: "/home/user/exhibit-05/pid.txt" } },
@@ -182,7 +182,7 @@ const missions: MissionInput[] = [
       { type: "command", configuration: { command: "sh", args: ["-c", "pid=$(cat /home/user/exhibit-05/pid.txt); [ -n \"$pid\" ] && ! kill -0 \"$pid\" 2>/dev/null"], exitCode: 0 } },
     ],
     completionMessage:
-      "You drove a process from birth to signal — PID, process table, SIGTERM. Nothing on a Unix system happens without a process behind it.",
+      "You started a process, recorded its PID in the process table, and stopped it with SIGTERM.",
   },
 ];
 
@@ -191,18 +191,18 @@ const raw: ExhibitInput[] = [
     id: "exh-unix",
     slug: "unix-machine",
     title: "The Unix Machine",
-    subtitle: "Small tools, pipes, and the philosophy that still runs the world.",
+    subtitle: "Small tools, pipes, and the shell philosophy every Linux machine follows.",
     eraId: "era-unix",
     period: "1969–1989 (historical context)",
     difficulty: "beginner",
     estimatedMinutes: 40,
     description:
-      "Navigate a real Linux filesystem, master the standard command-line tools, chain them with pipes, and drive processes with signals — the way Unix was designed to be used.",
+      "Navigate a real Linux filesystem, master the standard command-line tools, chain them with pipes, and drive processes with signals, the way Unix was designed to be used.",
     historicalContext:
-      "Unix was created at Bell Labs in 1969 by Ken Thompson and Dennis Ritchie, out of the ashes of the Multics project. Where Multics had aimed for an all-encompassing time-sharing system, Unix succeeded by being small: a filesystem with a hierarchical namespace, a shell that was itself a program, and a set of utilities that each did one job well.\n\nThe ideas were radical in 1969 and are now universal. Everything is a file — including devices and, later, network sockets. Programs communicate through pipes, first proposed by Doug McIlroy in 1964. Permissions are triplets of bits applied to owner, group and other. The shell makes the operating system programmable: composition beats feature count.\n\nThis exhibit runs a modern Linux kernel (Linux 7.x compiled to WebAssembly, with unmodified aarch64 userland binaries) so that the tools behave exactly as they do on a server today. It is a modern recreation for learning historically relevant Unix concepts — not an authentic 1989 Unix installation. The commands you learn here work unchanged on the Linux machines that power most of the internet.",
+      "Unix was created at Bell Labs in 1969 by Ken Thompson and Dennis Ritchie, out of the ashes of the Multics project. Where Multics had aimed for an all-encompassing time-sharing system, Unix succeeded by being small: a filesystem with a hierarchical namespace, a shell that was itself a program, and a set of utilities that each did one job well.\n\nThe ideas were radical in 1969 and are now universal. Everything is a file, including devices and, later, network sockets. Programs communicate through pipes, first proposed by Doug McIlroy in 1964. Permissions are triplets of bits applied to owner, group and other. The shell makes the operating system programmable: composition beats feature count.\n\nThis exhibit runs a modern Linux kernel (Linux 7.x compiled to WebAssembly, with unmodified aarch64 userland binaries) so that the tools behave exactly as they do on a server today. It is a modern recreation for learning historically relevant Unix concepts, and it is not an authentic 1989 Unix installation. The commands you learn here work unchanged on the Linux machines that power most of the internet.",
     whyItMattered: [
-      "Unix made the command line programmable: the shell is a language, not just a prompt.",
-      "Pipes and small tools established composition over monoliths — a design principle that outlived every framework.",
+      "Unix made the command line programmable: the shell is a language you can script.",
+      "Pipes and small tools established composition over monoliths, a design principle that outlived every framework.",
       "The filesystem hierarchy, permission bits and process model defined the mental model every server OS still uses.",
       "C (written for Unix) made portable systems programming possible; nearly every modern OS kernel descends from this lineage.",
     ],
@@ -223,7 +223,7 @@ const raw: ExhibitInput[] = [
     technologies: ["Unix", "Bourne shell", "POSIX utilities", "Linux (modern recreation)"],
     category: "Operating Systems",
     environmentNotes:
-      "A modern Alpine Linux environment (Linux 7.3.4 kernel, aarch64 userland) boots through Unkernel. Every command you run is a real Linux binary — nothing is simulated. The filesystem persists across reloads on a per-exhibit disk; reset the environment to start clean.",
+      "A modern Alpine Linux environment (Linux 7.3.4 kernel, aarch64 userland) boots through Unkernel. Every command you run is a real Linux binary. The filesystem persists across reloads on a per-exhibit disk; reset the environment to start clean.",
     runtime: {
       distro: "alpine",
       memoryMb: 512,
@@ -237,7 +237,7 @@ const raw: ExhibitInput[] = [
     references: [
       {
         id: "ref-tuhs",
-        title: "The Unix Heritage Society — Unix History",
+        title: "Unix History",
         organization: "The Unix Heritage Society",
         url: "https://www.tuhs.org/",
         referenceType: "archive",
@@ -260,7 +260,7 @@ const raw: ExhibitInput[] = [
       },
       {
         id: "ref-chm-unix",
-        title: "Unix at 50 — Computer History Museum",
+        title: "Unix at 50",
         organization: "Computer History Museum",
         url: "https://computerhistory.org/blog/unix-turning-50/",
         publicationYear: 2019,

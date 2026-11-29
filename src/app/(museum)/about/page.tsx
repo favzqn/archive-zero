@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-16">
-      <p className="font-mono text-xs uppercase tracking-[0.35em] text-gold">Documentation</p>
+      <p className="font-mono text-xs text-gold">Documentation</p>
       <h1 className="mt-4 font-display text-5xl text-foreground">About the museum</h1>
 
       <section className="mt-12 space-y-4 text-sm leading-relaxed text-muted">
@@ -26,8 +26,8 @@ export default function AboutPage() {
             className="text-gold underline-offset-2 hover:underline"
           >
             Unkernel
-          </a>{" "}
-          — a Linux kernel compiled to WebAssembly — and asks you to learn by doing:
+          </a>
+          , a Linux kernel compiled to WebAssembly, and asks you to learn by doing:
           run commands, compile programs, serve websites, process ledgers.
         </p>
         <p>
@@ -67,7 +67,7 @@ export default function AboutPage() {
         <div className="mt-6 space-y-4 text-sm leading-relaxed text-muted">
           <p>
             <strong className="text-gold">Executable history.</strong> Computing
-            history is behavior — things that ran, failed, scaled and broke in
+            history is behavior: things that ran, failed, scaled and broke in
             specific ways. You preserve it by running it.
           </p>
           <p>
@@ -89,16 +89,16 @@ export default function AboutPage() {
         </h2>
         <ul className="mt-6 space-y-3 text-sm leading-relaxed text-muted">
           <li>
-            No accounts, no analytics, no terminal logging — your keystrokes
-            never leave the page.
+            The app has no accounts and no analytics. Terminal input never leaves
+            the page, and nothing is logged.
           </li>
           <li>
             Exhibit data never leaves your browser; guest networking is disabled
             in all exhibits.
           </li>
           <li>
-            The browser sandbox is not a perfect security boundary — treat the
-            guest like any local dev tool: don&apos;t paste secrets into it.
+            The browser sandbox is imperfect, so treat the guest like any local
+            dev tool and keep secrets out of it.
           </li>
           <li>
             All financial data in exhibits is fictional and labeled as an
@@ -121,11 +121,11 @@ export default function AboutPage() {
             >
               Unkernel
             </a>{" "}
-            — kernel GPL-2.0-or-later, JavaScript SDK MIT © Pooya Parsa.
+            : kernel GPL-2.0-or-later, JavaScript SDK MIT © Pooya Parsa.
           </li>
-          <li>Alpine Linux packages — their respective licenses (GPL, MIT, …).</li>
-          <li>GnuCOBOL — GPL-3.0; Python — PSF License.</li>
-          <li>Fonts: Instrument Serif, IBM Plex Sans / Mono — SIL Open Font License.</li>
+          <li>Alpine Linux packages under their own licenses (GPL, MIT, …).</li>
+          <li>GnuCOBOL (GPL-3.0), Python (PSF License).</li>
+          <li>Fonts: Instrument Serif, IBM Plex Sans and Mono (SIL Open Font License).</li>
           <li>Preview bridge derived from unkernel&apos;s MIT service worker.</li>
         </ul>
         <div className="mt-8 flex gap-4">

@@ -52,7 +52,7 @@ export function ArchiveExplorer({ exhibits }: { exhibits: Exhibit[] }) {
       {/* Filters */}
       <div className="flex flex-wrap items-end gap-4 border-b border-line pb-6">
         <label className="flex flex-col gap-1.5">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-muted">Search</span>
+          <span className="font-mono text-[10px] text-muted">Search</span>
           <input
             type="search"
             value={query}
@@ -62,7 +62,7 @@ export function ArchiveExplorer({ exhibits }: { exhibits: Exhibit[] }) {
           />
         </label>
         <label className="flex flex-col gap-1.5">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-muted">Category</span>
+          <span className="font-mono text-[10px] text-muted">Category</span>
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
@@ -76,7 +76,7 @@ export function ArchiveExplorer({ exhibits }: { exhibits: Exhibit[] }) {
           </select>
         </label>
         <label className="flex flex-col gap-1.5">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-muted">Difficulty</span>
+          <span className="font-mono text-[10px] text-muted">Difficulty</span>
           <select
             value={difficulty}
             onChange={(e) => setDifficulty(e.target.value as (typeof difficulties)[number])}
@@ -90,7 +90,7 @@ export function ArchiveExplorer({ exhibits }: { exhibits: Exhibit[] }) {
           </select>
         </label>
         <label className="flex flex-col gap-1.5">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-muted">Duration</span>
+          <span className="font-mono text-[10px] text-muted">Duration</span>
           <select
             value={String(maxMinutes)}
             onChange={(e) => setMaxMinutes(Number(e.target.value))}
@@ -118,33 +118,33 @@ export function ArchiveExplorer({ exhibits }: { exhibits: Exhibit[] }) {
             >
               <div className="flex items-center justify-between">
                 <span
-                  className={`font-mono text-[10px] uppercase tracking-widest ${accentText[e.accent]}`}
+                  className={`font-mono text-[10px] ${accentText[e.accent]}`}
                 >
                   {e.category}
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-widest text-muted">
+                <span className="font-mono text-[10px] text-muted">
                   {e.status === "available" ? "available" : "soon"}
                 </span>
               </div>
               <h2 className="mt-4 font-display text-2xl text-foreground">{e.title}</h2>
               <p className="mt-1 font-mono text-[11px] text-muted">{e.period}</p>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{e.description}</p>
-              <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-1 border-t border-line pt-4 font-mono text-[11px] text-muted">
+              <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-line pt-4 font-mono text-[11px] text-muted">
                 <div>
-                  <dt className="inline">Difficulty: </dt>
-                  <dd className="inline text-foreground">{e.difficulty}</dd>
+                  <dt className="text-[10px] text-muted/70">Difficulty</dt>
+                  <dd className="text-foreground">{e.difficulty}</dd>
                 </div>
                 <div>
-                  <dt className="inline">Duration: </dt>
-                  <dd className="inline text-foreground">{e.estimatedMinutes} min</dd>
+                  <dt className="text-[10px] text-muted/70">Duration</dt>
+                  <dd className="text-foreground">{e.estimatedMinutes} min</dd>
                 </div>
                 <div>
-                  <dt className="inline">Missions: </dt>
-                  <dd className="inline text-foreground">{e.missions.length}</dd>
+                  <dt className="text-[10px] text-muted/70">Missions</dt>
+                  <dd className="text-foreground">{e.missions.length}</dd>
                 </div>
                 <div>
-                  <dt className="inline">Env: </dt>
-                  <dd className="inline text-foreground">{e.runtime.distro} · linux</dd>
+                  <dt className="text-[10px] text-muted/70">Environment</dt>
+                  <dd className="text-foreground">{e.runtime.distro} · linux</dd>
                 </div>
               </dl>
             </Link>

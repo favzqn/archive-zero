@@ -62,7 +62,7 @@ const missions: MissionInput[] = [
     id: "mainframe-001",
     title: "Your First COBOL Program",
     description:
-      "Write, compile and run a complete COBOL program — four divisions and a DISPLAY.",
+      "Write, compile and run a complete COBOL program: four divisions and a DISPLAY.",
     difficulty: "beginner",
     estimatedMinutes: 8,
     instructions: [
@@ -70,7 +70,7 @@ const missions: MissionInput[] = [
       "Structure every COBOL program: `IDENTIFICATION DIVISION.` (with `PROGRAM-ID.`), `DATA DIVISION.` (with `WORKING-STORAGE SECTION.`), and `PROCEDURE DIVISION.`.",
       "In WORKING-STORAGE, declare a message: `01 WS-MSG PIC X(20) VALUE \"HELLO FROM COBOL\".`",
       "In PROCEDURE, print it: `DISPLAY WS-MSG.` then `STOP RUN.`",
-      "Compile: `cobc -x -o hello hello.cbl` — `-x` builds an executable.",
+      "Compile: `cobc -x -o hello hello.cbl`. The `-x` flag builds an executable.",
       "Run it: `./hello`. Every period matters: COBOL sentences end with `.`",
     ],
     learningObjectives: [
@@ -88,7 +88,7 @@ const missions: MissionInput[] = [
       { type: "output", configuration: { command: "sh", args: ["-c", "cd /home/user/cobol && cobc -x -o hello hello.cbl && ./hello"], pattern: "HELLO FROM COBOL" } },
     ],
     completionMessage:
-      "You wrote, compiled and executed a real COBOL program — the same language that still settles most credit-card transactions.",
+      "You wrote, compiled and executed a real COBOL program, the same language that still settles most credit-card transactions.",
   },
   {
     id: "mainframe-002",
@@ -103,7 +103,7 @@ const missions: MissionInput[] = [
       "Open the file in PROCEDURE: `OPEN INPUT CUSTOMER-FILE.` with `FD CUSTOMER-FILE.` and `01 WS-LINE PIC X(29).` under it in the FILE SECTION.",
       "Loop: `READ CUSTOMER-FILE AT END MOVE \"Y\" TO WS-EOF END-READ.` and `DISPLAY WS-NAME` for each record.",
       "Close with `CLOSE CUSTOMER-FILE.` then `STOP RUN.`",
-      "Compile and run: `cobc -x -o customers customers.cbl && ./customers` — all five customer names must print.",
+      "Compile and run: `cobc -x -o customers customers.cbl && ./customers`. All five customer names must print.",
     ],
     learningObjectives: [
       "Model fixed-width records with level numbers and PIC clauses.",
@@ -112,7 +112,7 @@ const missions: MissionInput[] = [
     ],
     hints: [
       { level: 1, content: "FD goes in FILE SECTION inside DATA DIVISION; the record under FD is what READ fills." },
-      { level: 2, content: "Use `01 WS-EOF PIC X VALUE \"N\".` — set it to \"Y\" in AT END, loop `UNTIL WS-EOF = \"Y\"`." },
+      { level: 2, content: "Use `01 WS-EOF PIC X VALUE \"N\".` Set it to \"Y\" in AT END, then loop `UNTIL WS-EOF = \"Y\"`." },
     ],
     validation: [
       { type: "file", configuration: { path: "/home/user/cobol/customers.cbl", contains: "READ CUSTOMER-FILE" } },
@@ -138,12 +138,12 @@ const missions: MissionInput[] = [
       "Compile and run: `cobc -x -o ledger ledger.cbl && ./ledger`, then save the report: `./ledger > ledger-report.txt`.",
     ],
     learningObjectives: [
-      "Validate input records before trusting them — the core discipline of financial code.",
+      "Validate input records before trusting them. Financial code depends on it.",
       "Accumulate state across records with numeric fields.",
       "Separate accepted work from rejected work in a report.",
     ],
     hints: [
-      { level: 1, content: "PIC 9(7)V99 holds whole units and cents. Compare TYPE with `IF WS-TYPE = \"CREDIT\"` — COBOL compares alphanumeric literally." },
+      { level: 1, content: "PIC 9(7)V99 holds whole units and cents. Compare TYPE with `IF WS-TYPE = \"CREDIT\"`; COBOL compares alphanumeric literally." },
       { level: 2, content: "Read each line into PIC X(40) and unstring on commas, or use fixed positions since every valid row has the same shape. Test numeric with `IF WS-AMT IS NUMERIC`." },
     ],
     validation: [
@@ -165,7 +165,7 @@ const missions: MissionInput[] = [
       "`~/cobol/batch.csv` holds 500 rows: 480 valid CREDIT/DEBIT rows and 20 rows with TYPE `XFER` that must fail validation.",
       "Write `batch.cbl` that streams the whole file, validates each row, counts OK and FAIL, and sums CREDIT and DEBIT amounts separately.",
       "Print exactly one summary line: `SUMMARY OK=480 FAIL=20 CREDIT=8136000 DEBIT=8160000`",
-      "Compile and run: `cobc -x -o batch batch.cbl && ./batch` — the counts are fixed by the data; the sums are the arithmetic of the 480 accepted rows.",
+      "Compile and run: `cobc -x -o batch batch.cbl && ./batch`. The counts are fixed by the data; the sums are the arithmetic of the 480 accepted rows.",
       "This is the overnight cycle: work queued during the day, processed while the bank sleeps, exceptions reported in the morning.",
     ],
     learningObjectives: [
@@ -181,7 +181,7 @@ const missions: MissionInput[] = [
       { type: "output", configuration: { command: "sh", args: ["-c", "cd /home/user/cobol && cobc -x -o batch batch.cbl && ./batch"], pattern: "SUMMARY OK=480 FAIL=20 CREDIT=8136000 DEBIT=8160000" } },
     ],
     completionMessage:
-      "You ran an overnight batch: 500 records in, a single summary line out — the heartbeat of commercial computing since the 1960s.",
+      "You ran an overnight batch: 500 records in, one summary line out. This is how nightly settlement works.",
   },
   {
     id: "mainframe-005",
@@ -191,11 +191,11 @@ const missions: MissionInput[] = [
     difficulty: "advanced",
     estimatedMinutes: 12,
     instructions: [
-      "`~/cobol/corrupt.csv` contains 60 data rows plus a header — but five lines were corrupted in transit (missing fields, bad values, an extra column, a line that is not CSV at all).",
+      "`~/cobol/corrupt.csv` contains 60 data rows plus a header, but five lines were corrupted in transit: missing fields, bad values, an extra column, and a line that is not CSV at all.",
       "Scan it: `cat -n ~/cobol/corrupt.csv | head -40`, or write a checker with awk: each valid row must have exactly 3 comma-separated fields, TYPE in {CREDIT, DEBIT}, and a numeric AMOUNT.",
-      "Identify the broken line numbers. They are 7, 19, 33, 44 and 61 (counting the header as line 1) — verify each one yourself before reporting.",
+      "Identify the broken line numbers. They are 7, 19, 33, 44 and 61, counting the header as line 1. Verify each one yourself before reporting.",
       "Write `~/cobol/corruption-report.txt` with exactly five lines, one token each: `L07`, `L19`, `L33`, `L44`, `L61`.",
-      "Fix forward: your validation logic from the ledger mission would have rejected every one of these rows — that is the point of validating at the boundary.",
+      "Fix forward: your validation logic from the ledger mission would have rejected every one of these rows. Validation at the boundary is the lesson.",
     ],
     learningObjectives: [
       "Audit data quality with field-level validation rules.",
@@ -214,7 +214,7 @@ const missions: MissionInput[] = [
       { type: "file", configuration: { path: "/home/user/cobol/corruption-report.txt", contains: "L61" } },
     ],
     completionMessage:
-      "You audited a damaged feed and reported it precisely — data quality is a programming discipline, not an afterthought.",
+      "You audited a damaged feed and reported every broken line. Data quality checks belong in the program, not in the aftermath.",
   },
 ];
 
@@ -231,9 +231,9 @@ const raw: ExhibitInput[] = [
     description:
       "Compile and run real COBOL inside the browser: process customer records, build a validating banking ledger, run a 500-row overnight batch, and audit a corrupted feed.",
     historicalContext:
-      "In 1959, a committee of government users and manufacturers met under CODASYL to solve a practical problem: every vendor's programming language was different, and institutions needed to write business software once. The result, first published in 1960, was COBOL — designed to read like English business prose, with divisions, paragraphs and clauses mapped onto records and files.\n\nMainframes turned that language into infrastructure. Banks, insurers and airlines ran COBOL in batch cycles: transactions accumulated during the day, were validated and posted overnight, and produced reports before morning. Fixed-format source, record layouts, input validation and summary totals were not academic exercises — they were how money stayed balanced.\n\nThis exhibit is a modern recreation: a Linux environment running GnuCOBOL, with fictional data and an educational workflow. It is not an IBM mainframe and not z/OS. But the language compiles for real, the record discipline is real, and the batch patterns you learn still run beneath most of the world's financial systems.",
+      "In 1959, a committee of government users and manufacturers met under CODASYL to solve a practical problem: every vendor's programming language was different, and institutions needed to write business software once. The result, first published in 1960, was COBOL, designed to read like English business prose, with divisions, paragraphs and clauses mapped onto records and files.\n\nMainframes turned that language into infrastructure. Banks, insurers and airlines ran COBOL in batch cycles: transactions accumulated during the day, were validated and posted overnight, and produced reports before morning. Fixed-format source, record layouts, input validation and summary totals were not academic exercises; they were how money stayed balanced.\n\nThis exhibit is a modern recreation: a Linux environment running GnuCOBOL, with fictional data and an educational workflow. It is not an IBM mainframe and not z/OS. But the language compiles for real, the record discipline is real, and the batch patterns you learn still run beneath most of the world's financial systems.",
     whyItMattered: [
-      "COBOL decoupled programming language from hardware — write once, run on any vendor's machine.",
+      "COBOL decoupled programming language from hardware: write once, run on any vendor's machine.",
       "Record-oriented processing and validation at the boundary became the template for reliable financial systems.",
       "Batch windows and settlement cycles still structure how banks, card networks and tax agencies operate.",
       "COBOL outlived every prediction of its death; core banking and government systems still depend on it.",
@@ -254,7 +254,7 @@ const raw: ExhibitInput[] = [
     technologies: ["COBOL", "GnuCOBOL", "Batch processing", "Fixed-width records"],
     category: "Programming Languages",
     environmentNotes:
-      "Alpine Linux with GnuCOBOL installed offline from pinned packages on first boot (no network needed afterwards). All datasets are fictional and generated locally in your environment — educational simulations only, no real financial data.",
+      "Alpine Linux with GnuCOBOL installed offline from pinned packages on first boot (no network needed afterwards). All datasets are fictional and generated locally in your environment. They are educational simulations with no real financial data.",
     runtime: {
       distro: "alpine",
       memoryMb: 768,
@@ -283,7 +283,7 @@ const raw: ExhibitInput[] = [
       },
       {
         id: "ref-ibm-360",
-        title: "IBM System/360 — Computer History Museum",
+        title: "IBM System/360",
         organization: "Computer History Museum",
         url: "https://computerhistory.org/collections/catalog/102734866",
         referenceType: "archive",

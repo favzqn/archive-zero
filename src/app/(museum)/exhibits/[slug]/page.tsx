@@ -32,7 +32,7 @@ export default async function ExhibitPage({ params }: PageProps<"/exhibits/[slug
   return (
     <div className="mx-auto max-w-4xl px-6 py-16">
       {/* Header */}
-      <p className={`font-mono text-xs uppercase tracking-[0.3em] ${accentText[exhibit.accent]}`}>
+      <p className={`font-mono text-xs ${accentText[exhibit.accent]}`}>
         {era?.title ?? exhibit.category} · {exhibit.period}
       </p>
       <h1 className="mt-4 font-display text-5xl leading-tight text-foreground sm:text-6xl">
@@ -42,26 +42,26 @@ export default async function ExhibitPage({ params }: PageProps<"/exhibits/[slug
 
       <dl className="mt-8 flex flex-wrap gap-x-8 gap-y-3 border-y border-line py-4 font-mono text-xs text-muted">
         <div>
-          <dt className="text-[10px] uppercase tracking-wider">Difficulty</dt>
+          <dt className="text-[10px]">Difficulty</dt>
           <dd className="mt-1 text-foreground">{exhibit.difficulty}</dd>
         </div>
         <div>
-          <dt className="text-[10px] uppercase tracking-wider">Duration</dt>
+          <dt className="text-[10px]">Duration</dt>
           <dd className="mt-1 text-foreground">~{exhibit.estimatedMinutes} min</dd>
         </div>
         <div>
-          <dt className="text-[10px] uppercase tracking-wider">Missions</dt>
+          <dt className="text-[10px]">Missions</dt>
           <dd className="mt-1 text-foreground">{exhibit.missions.length}</dd>
         </div>
         <div>
-          <dt className="text-[10px] uppercase tracking-wider">Environment</dt>
+          <dt className="text-[10px]">Environment</dt>
           <dd className="mt-1 text-foreground">
             {exhibit.runtime.distro} · linux (unkernel) ·{" "}
             {exhibit.runtime.persistent ? "persistent" : "ephemeral"}
           </dd>
         </div>
         <div>
-          <dt className="text-[10px] uppercase tracking-wider">Status</dt>
+          <dt className="text-[10px]">Status</dt>
           <dd className="mt-1 text-foreground">{exhibit.status}</dd>
         </div>
       </dl>
@@ -125,7 +125,7 @@ export default async function ExhibitPage({ params }: PageProps<"/exhibits/[slug
         <h2 id="tools" className="font-display text-3xl text-foreground">
           Available tools
         </h2>
-        <p className="mt-4 font-mono text-xs uppercase tracking-wider text-muted">In the environment</p>
+        <p className="mt-4 font-mono text-xs text-muted">In the environment</p>
         <ul className="mt-3 flex flex-wrap gap-2">
           {exhibit.availableTools.map((t) => (
             <li key={t} className="border border-line px-3 py-1.5 font-mono text-xs text-foreground">
@@ -133,7 +133,7 @@ export default async function ExhibitPage({ params }: PageProps<"/exhibits/[slug
             </li>
           ))}
         </ul>
-        <p className="mt-4 font-mono text-xs uppercase tracking-wider text-muted">Technologies</p>
+        <p className="mt-4 font-mono text-xs text-muted">Technologies</p>
         <ul className="mt-3 flex flex-wrap gap-2">
           {exhibit.technologies.map((t) => (
             <li key={t} className={`border border-line px-3 py-1.5 text-xs ${accentText[exhibit.accent]}`}>

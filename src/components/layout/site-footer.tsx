@@ -10,11 +10,11 @@ export function SiteFooter() {
           </p>
           <p className="mt-3 text-sm leading-relaxed text-muted">
             Explore the machines that built the digital world. Real Linux,
-            real commands, real history — inside your browser.
+            real commands, real history, all inside your browser.
           </p>
         </div>
         <div>
-          <h2 className="text-xs font-medium uppercase tracking-wider text-gold">Museum</h2>
+          <h2 className="text-xs font-medium text-gold">Museum</h2>
           <ul className="mt-3 space-y-2 text-sm text-muted">
             <li><Link href="/archive" className="hover:text-foreground">Exhibits</Link></li>
             <li><Link href="/timeline" className="hover:text-foreground">Timeline</Link></li>
@@ -22,7 +22,7 @@ export function SiteFooter() {
           </ul>
         </div>
         <div>
-          <h2 className="text-xs font-medium uppercase tracking-wider text-gold">Technology</h2>
+          <h2 className="text-xs font-medium text-gold">Technology</h2>
           <ul className="mt-3 space-y-2 text-sm text-muted">
             <li>
               <a href="https://github.com/pithings/unkernel" target="_blank" rel="noreferrer" className="hover:text-foreground">
@@ -38,7 +38,7 @@ export function SiteFooter() {
           </ul>
         </div>
         <div>
-          <h2 className="text-xs font-medium uppercase tracking-wider text-gold">Credits</h2>
+          <h2 className="text-xs font-medium text-gold">Credits</h2>
           <ul className="mt-3 space-y-2 text-sm text-muted">
             <li>Unkernel © Pooya Parsa (MIT / GPL-2.0)</li>
             <li>Alpine Linux, GnuCOBOL, Python (their licenses)</li>
@@ -48,7 +48,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-line py-4 text-center font-mono text-xs text-muted">
-        ARCHIVE.ZERO — an interactive computing museum. All financial data in
+        ARCHIVE.ZERO is an interactive computing museum. All financial data in
         exhibits is fictional. Guest environments run locally; nothing is uploaded.
       </div>
     </footer>

@@ -276,7 +276,7 @@ export class UnkernelRuntime implements ExhibitRuntime {
     if (config) await sdk.resetDataDisk({ name: config.diskName });
     this.#setStatus({
       state: "idle",
-      message: "Environment reset — launch again for a clean machine",
+      message: "Environment reset. Launch again for a clean machine",
     });
   }
 

@@ -41,11 +41,11 @@ export function ContextPanel({ exhibit, onCheck }: Props) {
     <aside className="overflow-y-auto bg-surface" aria-label="Mission context">
       <div className="border-b border-line p-5">
         <div className="flex items-start justify-between gap-2">
-          <p className="font-mono text-[10px] uppercase tracking-widest text-gold">
+          <p className="font-mono text-[10px] text-gold">
             {mission.difficulty} · ~{mission.estimatedMinutes} min
           </p>
           {done && (
-            <span className="font-mono text-[10px] uppercase tracking-widest text-unix">
+            <span className="font-mono text-[10px] text-unix">
               ✓ done
             </span>
           )}
@@ -57,7 +57,7 @@ export function ContextPanel({ exhibit, onCheck }: Props) {
       </div>
 
       <section className="border-b border-line p-5">
-        <h3 className="font-mono text-[10px] uppercase tracking-widest text-muted">Instructions</h3>
+        <h3 className="font-mono text-[10px] text-muted">Instructions</h3>
         <ol className="mt-3 space-y-3">
           {mission.instructions.map((step, i) => (
             <li key={step.slice(0, 24)} className="flex gap-3 text-sm leading-relaxed text-muted">
@@ -69,7 +69,7 @@ export function ContextPanel({ exhibit, onCheck }: Props) {
       </section>
 
       <section className="border-b border-line p-5">
-        <h3 className="font-mono text-[10px] uppercase tracking-widest text-muted">
+        <h3 className="font-mono text-[10px] text-muted">
           Learning objectives
         </h3>
         <ul className="mt-3 space-y-2">
@@ -84,7 +84,7 @@ export function ContextPanel({ exhibit, onCheck }: Props) {
 
       <section className="border-b border-line p-5">
         <div className="flex items-center justify-between">
-          <h3 className="font-mono text-[10px] uppercase tracking-widest text-muted">Hints</h3>
+          <h3 className="font-mono text-[10px] text-muted">Hints</h3>
           {revealed < mission.hints.length && (
             <button
               type="button"
@@ -100,17 +100,17 @@ export function ContextPanel({ exhibit, onCheck }: Props) {
             key={h.level}
             className="mt-3 border-l-2 border-gold/60 bg-background px-3 py-2 text-sm leading-relaxed text-muted"
           >
-            <span className="font-mono text-[10px] text-gold">HINT {h.level} · </span>
+            <span className="font-mono text-[10px] text-gold">Hint {h.level} · </span>
             {h.content}
           </p>
         ))}
         {revealed === 0 && (
-          <p className="mt-3 text-xs text-muted/70">Try first — hints never cost anything.</p>
+          <p className="mt-3 text-xs text-muted/70">Try first. Hints cost nothing.</p>
         )}
       </section>
 
       <section className="p-5">
-        <h3 className="font-mono text-[10px] uppercase tracking-widest text-muted">
+        <h3 className="font-mono text-[10px] text-muted">
           Completion check
         </h3>
         <p className="mt-2 text-xs leading-relaxed text-muted/80">
@@ -142,7 +142,7 @@ export function ContextPanel({ exhibit, onCheck }: Props) {
             }`}
             data-testid="validation-result"
           >
-            {validation.kind === "ok" ? "✓ Mission complete — " : ""}
+            {validation.kind === "ok" ? "✓ Mission complete. " : ""}
             {validation.text}
           </div>
         )}
@@ -159,7 +159,7 @@ export function ContextPanel({ exhibit, onCheck }: Props) {
         {done && !nextMission && (
           <p className="mt-4 text-sm leading-relaxed text-muted">
             All missions in this exhibit complete. You can still explore the
-            environment freely — or reset for a clean machine.
+            environment freely, or reset for a clean machine.
           </p>
         )}
       </section>

@@ -36,7 +36,7 @@ export function PreviewPanel({ ready }: { ready: boolean }) {
     return (
       <div className="flex h-full items-center justify-center px-8 text-center">
         <p className="text-sm text-muted">
-          Launch the environment first — then start a web server inside the
+          Launch the environment first, then start a web server inside the
           guest on port {PORT} to see it here.
         </p>
       </div>

@@ -17,7 +17,7 @@ export function MissionSidebar({ exhibit, rt }: { exhibit: Exhibit; rt: ExhibitR
   return (
     <aside className="flex min-h-0 flex-col overflow-y-auto bg-surface" aria-label="Missions">
       <div className="border-b border-line p-4">
-        <p className="font-mono text-[10px] uppercase tracking-widest text-muted">Exhibit</p>
+        <p className="font-mono text-[10px] text-muted">Exhibit</p>
         <h2 className="mt-1 font-display text-xl text-foreground">{exhibit.title}</h2>
         <p className="mt-1 font-mono text-[11px] text-muted">{exhibit.period}</p>
         <p className="mt-3 font-mono text-[11px] text-muted">

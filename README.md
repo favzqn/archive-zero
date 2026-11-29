@@ -2,101 +2,109 @@
 
 **Explore the machines that built the digital world.**
 
-An interactive computing museum: three executable exhibits where visitors run
-real Linux environments — compiled to WebAssembly with
-[Unkernel](https://github.com/pithings/unkernel) — directly in the browser,
-while learning the history behind the technology.
+ARCHIVE.ZERO is an interactive computing museum. Three exhibits, each one a
+working Linux environment that boots in your browser through
+[Unkernel](https://github.com/pithings/unkernel) (a real Linux kernel compiled
+to WebAssembly), paired with the history behind the technology.
 
-| Exhibit | What you do |
+| Exhibit | What you do there |
 | --- | --- |
-| **The Unix Machine** | Navigate a real filesystem, chain pipes, drive processes with signals |
-| **The Mainframe Ledger** | Write, compile and run COBOL: records, ledgers, overnight batches |
-| **The Birth of the Web** | Hand-write HTML, serve it with Python, inspect HTTP with curl, preview live through a vsock bridge |
+| **The Unix Machine** | Navigate a real filesystem, chain pipes, send signals to processes |
+| **The Mainframe Ledger** | Write, compile and run COBOL: fixed-width records, ledgers, overnight batches |
+| **The Birth of the Web** | Hand-write HTML, serve it with Python's HTTP server, inspect requests with curl, preview the live site through a vsock bridge |
 
-No accounts. No server-side compute. No simulated terminals — every command is
-a real Linux binary executing on your device.
+Every command executes as a real Linux binary on your device. There is no
+account system, no backend, and no simulated terminal. Progress stays in your
+browser's IndexedDB; the exhibits never touch the network at runtime.
 
 ## Stack
 
-- **Next.js 16** (App Router, Turbopack) + **TypeScript** (strict) + **Tailwind CSS 4**
-- **Unkernel** (`unkernel/web`) — Linux kernel → WebAssembly, run in a Web Worker
-- **xterm.js** — terminal rendering
-- **Zustand** — workstation state · **Zod** — content/data validation
-- **IndexedDB** (hand-rolled wrapper) — mission progress; per-exhibit unkernel
-  data disks (`kwdisk:az-<slug>-v1`) — guest filesystem persistence
-- **Vitest** — unit tests · **Playwright** — e2e against the real kernel
+- **Next.js 16** (App Router, Turbopack), **TypeScript** in strict mode, **Tailwind CSS 4**
+- **Unkernel** (`unkernel/web`): the kernel runs in a Web Worker, one isolated
+  IndexedDB data disk per exhibit (`kwdisk:az-<slug>-v1`)
+- **xterm.js** for the terminal, **Zustand** for workstation state, **Zod** for
+  content validation
+- **Vitest** (22 unit tests) and **Playwright** (7 end-to-end tests that boot
+  the real kernel and execute real commands)
 
 ## Getting started
 
 ```sh
-npm install            # also downloads public/distro/alpine.erofs (pinned, sha256-verified)
-npm run dev            # http://localhost:3000
+npm install    # also downloads public/distro/alpine.erofs (pinned tag, sha256 verified)
+npm run dev    # http://localhost:3000
 ```
 
-Requirements: Node 24+, a browser with **JSPI** (Chrome/Edge 137+, Firefox 153+,
-Safari 27+). The server sends the COOP/COEP headers the kernel needs for shared
-memory.
+You need Node 24+ and a browser with JSPI: Chrome/Edge 137+, Firefox 153+ or
+Safari 27+. The dev server sends the COOP/COEP headers the kernel needs for
+shared memory.
 
 ### Regenerating runtime assets
 
 ```sh
-npm run prepare:distro   # re-fetch/verify public/distro/alpine.erofs
-npm run prepare:apks     # re-fetch offline .apk packages (boots Alpine in Node
-                         # with host networking, apk fetch --recursive)
+npm run prepare:distro   # re-fetch and verify public/distro/alpine.erofs
+npm run prepare:apks     # re-fetch the offline .apk packages; boots Alpine in
+                         # Node with host networking and runs apk fetch
 ```
 
-Both asset sets are committed so builds are deterministic and offline.
+Both asset sets are committed, so builds stay deterministic and work offline.
 
-## Scripts
+## Commands
 
-| Command | Purpose |
+| Command | What it does |
 | --- | --- |
 | `npm run dev` / `build` / `start` | Develop / production build / serve |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run lint` | ESLint |
-| `npm test` | Vitest (content schemas, mission engine, runtime lifecycle) |
-| `npm run test:e2e` | Playwright: real boot → commands → persistence → mission → reset |
-| `npm run prepare:distro` / `prepare:apks` | Rebuild pinned runtime assets |
+| `npm test` | Unit tests: content schemas, mission engine, runtime lifecycle |
+| `npm run test:e2e` | Playwright: boot, execute, persist, validate, reset against the real kernel |
+| `npm run prepare:distro` / `prepare:apks` | Rebuild the pinned runtime assets |
 
-## How it works
+## Layout
 
 ```
-src/features/runtime/     ExhibitRuntime interface + UnkernelRuntime adapter
-                          (the only module importing the SDK)
-src/features/missions/    validation engine — vm.exec() probes on the live guest
-src/features/preview/     SW relay: /vm/<id>/<port>/* → page → vm.fetch() → guest loopback
-src/features/persistence/ IndexedDB progress (separate from guest fs state)
-src/content/              eras, timeline, exhibits + missions (zod-validated)
+src/features/runtime/     ExhibitRuntime interface; UnkernelRuntime is the only
+                          module that imports the SDK
+src/features/missions/    validation engine running vm.exec() probes on the live guest
+src/features/preview/     service worker relay: /vm/<id>/<port>/* → page → vm.fetch()
+                          → guest loopback
+src/features/persistence/ IndexedDB progress store, separate from guest disk state
+src/content/              eras, timeline, exhibits and missions (zod validated)
 src/app/(museum)/         landing, archive, timeline, about, exhibit detail
-src/app/exhibits/…        workstation (terminal/preview tabs, mission sidebar, context panel)
+src/app/exhibits/…        workstation: terminal and preview tabs, mission sidebar,
+                          context panel
 ```
 
-- **Boot**: `checkSupport()` → `createKernel({ worker: true, distro, disks: [{ kind: "data", template: "bundled", name }] })`
-- **First boot**: setup script + offline `apk add --no-network` delivered over a
-  9p mount, guarded by a marker file (skipped on later boots)
-- **Missions**: validated against guest files, command output and exit codes —
-  never by trusting a button press
-- **Preview**: adapted from unkernel's MIT service worker; the guest's
-  `python3 -m http.server` is reached through `vm.fetch()` over vsock — no
-  guest network involved
+Boot sequence: `checkSupport()` → `createKernel({ worker: true, distro, disks:
+[{ kind: "data", template: "bundled", name }] })` → first boot runs
+`apk add --no-network` and the exhibit setup script as the `user` account,
+guarded by a marker file so later boots skip it.
+
+Missions validate against guest state: files must exist, commands must exit
+zero, output must match, HTTP endpoints must answer. A button press proves
+nothing on its own.
+
+The preview bridge is adapted from unkernel's MIT service worker. The guest's
+`python3 -m http.server 8000` is reached through `vm.fetch()` over vsock, with
+no guest network involved.
 
 ## Documentation
 
-- [`docs/unkernel-integration-research.md`](docs/unkernel-integration-research.md) — verified SDK capabilities, browser requirements, risks
-- [`docs/architecture.md`](docs/architecture.md) — system design
-- [`docs/exhibits.md`](docs/exhibits.md) — exhibit & mission reference
-- [`docs/historical-sources.md`](docs/historical-sources.md) — sources behind historical claims
+- [`docs/unkernel-integration-research.md`](docs/unkernel-integration-research.md): verified SDK capabilities, browser requirements, risks
+- [`docs/architecture.md`](docs/architecture.md): system design
+- [`docs/runtime.md`](docs/runtime.md): launch, save, reset, known limitations
+- [`docs/exhibits.md`](docs/exhibits.md): exhibit and mission reference
+- [`docs/historical-sources.md`](docs/historical-sources.md): sources behind the historical claims
 
-## Privacy & security
+## Privacy
 
-Everything runs locally: no analytics, no telemetry, terminal input never leaves
-the page, guest networking is disabled in all exhibits. Progress lives in your
-browser's IndexedDB. The browser sandbox is not a perfect boundary — don't paste
-secrets into the guest.
+Everything runs locally. No analytics, no telemetry; terminal input never
+leaves the page; guest networking is disabled in every exhibit. Progress lives
+in IndexedDB. The browser sandbox is imperfect, so treat the guest like any
+local dev tool and keep secrets out of it.
 
 ## Licenses
 
-MIT (this application's code). Third-party: Unkernel (GPL-2.0 kernel / MIT SDK),
-Alpine Linux packages, GnuCOBOL (GPL-3.0), Python (PSF), xterm.js (MIT),
-fonts (SIL OFL). The preview service worker is derived from unkernel's MIT
-`vm-sw.js`. See the About page for attribution.
+MIT for this application's code. Third-party: Unkernel (GPL-2.0 kernel, MIT
+SDK), Alpine Linux packages, GnuCOBOL (GPL-3.0), Python (PSF), xterm.js (MIT),
+fonts under the SIL Open Font License. The preview service worker derives from
+unkernel's MIT `vm-sw.js`. The About page carries the full attribution.

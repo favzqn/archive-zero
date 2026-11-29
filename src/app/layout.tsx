@@ -23,7 +23,7 @@ const plexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "ARCHIVE.ZERO — Explore the machines that built the digital world",
+    default: "ARCHIVE.ZERO · Explore the machines that built the digital world",
     template: "%s · ARCHIVE.ZERO",
   },
   description:
