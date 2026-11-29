@@ -18,12 +18,14 @@ const accentText: Record<string, string> = {
   mainframe: "text-mainframe",
   web: "text-web",
   data: "text-data",
+  desk: "text-desk",
 };
 const accentBorder: Record<string, string> = {
   unix: "hover:border-unix",
   mainframe: "hover:border-mainframe",
   web: "hover:border-web",
   data: "hover:border-data",
+  desk: "hover:border-desk",
 };
 
 export function ArchiveExplorer({ exhibits }: { exhibits: Exhibit[] }) {

@@ -41,6 +41,18 @@ const rawEras: Era[] = [
     exhibitIds: ["exh-relational"],
   },
   {
+    id: "era-pc",
+    slug: "personal-computing",
+    title: "The Personal Computer Age",
+    startYear: 1980,
+    endYear: 1995,
+    description:
+      "Bitmapped screens, windows and the pointer moved computing from machine rooms to desks, then onto every desk.",
+    introduction:
+      "The graphical desktop grew out of research labs: Douglas Engelbart's 1968 demonstration of windows, hypertext and a mouse; Xerox's Alto and Star in the 1970s; the Macintosh in 1984 made the metaphor a product. The X Window System (1984) brought windows to Unix workstations, where they still run. The trade-off was cost: bitmap displays and window systems consumed resources a text console spent on work, and for decades terminals remained the faster interface for programmers. Both survived.",
+    exhibitIds: ["exh-graphical"],
+  },
+  {
     id: "era-web",
     slug: "early-web",
     title: "The Early Internet",

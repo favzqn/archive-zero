@@ -58,7 +58,7 @@ test.describe("museum pages", () => {
   test("archive lists three filterable exhibits", async ({ page }) => {
     await page.goto("/archive");
     await expect(page.getByRole("heading", { name: "The Archive" })).toBeVisible();
-    await expect(page.getByTestId("exhibit-grid").locator("li")).toHaveCount(4);
+    await expect(page.getByTestId("exhibit-grid").locator("li")).toHaveCount(5);
     await page.getByPlaceholder("unix, cobol, http…").fill("cobol");
     await expect(page.getByTestId("exhibit-grid").locator("li")).toHaveCount(1);
     await expect(page.getByTestId("exhibit-grid").locator("li")).toContainText("Mainframe Ledger");
@@ -221,5 +221,48 @@ test.describe("exhibit toolchains — real installs", () => {
     await expect(page.getByTestId("validation-result")).toContainText("Mission complete", {
       timeout: 30_000,
     });
+  });
+});
+
+test.describe("graphical desktop — real X server", () => {
+  test("X runs on the framebuffer and the Screen tab renders it", async ({ page }) => {
+    test.setTimeout(300_000);
+    await page.goto("/exhibits/graphical-desktop/workstation");
+    await launchAndWait(page);
+
+    // Start the display server and a client, then let the mission engine
+    // verify actual framebuffer pixels (custom check x-display).
+    await typeCommand(page, "sudo -n X :0 -nolisten tcp &");
+    await typeCommand(page, "pidof Xorg >/dev/null && echo X-RUNNING");
+    await waitForTerm(page, "X-RUNNING", 30_000);
+    await typeCommand(page, "DISPLAY=:0 xterm &");
+    await page.getByTestId("check-mission").click();
+    await expect(page.getByTestId("validation-result")).toContainText("Mission complete", {
+      timeout: 60_000,
+    });
+
+    // The Screen tab's canvas must show lit pixels (the white xterm window).
+    await page.getByRole("button", { name: "Screen" }).click();
+    await expect
+      .poll(
+        () =>
+          page.evaluate(() => {
+            const c = document.querySelector<HTMLCanvasElement>('[data-testid="guest-screen"]');
+            if (!c) return -1;
+            const ctx = c.getContext("2d");
+            if (!ctx) return -1;
+            const d = ctx.getImageData(0, 0, c.width, c.height).data;
+            let lit = 0;
+            for (let i = 0; i < d.length; i += 4) {
+              if (d[i] + d[i + 1] + d[i + 2] > 60) lit++;
+            }
+            return lit;
+          }),
+        { timeout: 30_000, intervals: [500] },
+      )
+      .toBeGreaterThan(20000);
+
+    // Input state reflects X holding the evdev devices.
+    await expect(page.getByTestId("input-state")).toContainText("grabbed by guest");
   });
 });

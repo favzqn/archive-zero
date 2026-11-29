@@ -7,6 +7,7 @@ const accentRing: Record<string, string> = {
   mainframe: "border-mainframe/40 hover:border-mainframe",
   web: "border-web/40 hover:border-web",
   data: "border-data/40 hover:border-data",
+  desk: "border-desk/40 hover:border-desk",
 };
 
 const accentText: Record<string, string> = {
@@ -14,6 +15,7 @@ const accentText: Record<string, string> = {
   mainframe: "text-mainframe",
   web: "text-web",
   data: "text-data",
+  desk: "text-desk",
 };
 
 const steps = [

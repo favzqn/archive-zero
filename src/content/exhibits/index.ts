@@ -4,10 +4,11 @@ import { unixExhibit } from "./unix";
 import { mainframeExhibit } from "./mainframe";
 import { earlyWebExhibit } from "./early-web";
 import { relationalExhibit } from "./databases";
+import { graphicalExhibit } from "./graphical";
 
 /* All available exhibits, zod-validated at module load. */
 
-const all = [unixExhibit, mainframeExhibit, earlyWebExhibit, relationalExhibit];
+const all = [unixExhibit, mainframeExhibit, earlyWebExhibit, relationalExhibit, graphicalExhibit];
 
 export const exhibits: Exhibit[] = z.array(ExhibitSchema).parse(all);
 

@@ -81,6 +81,30 @@ Content lives in `src/content/exhibits/*.ts` and is zod-validated at load.
 - **Labeled as a modern recreation**: SQLite teaches Codd's model; it is not
   IBM System R
 
+## EXHIBIT 005 — The Graphical Desktop (`graphical-desktop`)
+
+- **Era**: The Personal Computer Age (1973–1995-inspired) · **Difficulty**: intermediate · **~45 min**
+- **Runtime**: Alpine, 768 MiB, offline packages `xorg-server`,
+  `xf86-video-fbdev`, `xf86-input-evdev`, `xterm`, `twm`, `xsetroot`
+  (75 .apk files, **27 MB** after `--drop=llvm,spirv` removed mesa's 63 MB
+  shader compiler, which never loads without GL clients), **install mode
+  `extract`** (tar straight into `/`, bypassing apk's solver), data disk
+  `az-graphical-desktop`, no guest network
+- **Display**: every boot attaches an 800×600 framebuffer; the workstation's
+  **Screen** tab renders `vm.readFrame()` to a canvas and routes DOM input to
+  evdev while X holds the devices
+- **Missions**
+  1. `gui-001` Start X + xterm → custom check `x-display` (≥20000 lit pixels,
+     with repaint retries)
+  2. `gui-002` Type a command inside the GUI xterm → file `~/gui/typed.txt`
+     proves the evdev input path
+  3. `gui-003` Start twm → `pidof twm` exits 0
+  4. `gui-004` Second xterm window → `pidof xterm | wc -w` ≥ 2
+  5. `gui-005` `xsetroot -solid navy` → custom check `x-root-color`
+     (≥5000 blue-dominant pixels)
+- **Feasibility proven** with `scripts/probe-x11.mjs` (kept): boots Alpine in
+  Node, installs the X closure, dumps the framebuffer to a PNG
+
 ## Validation strategies
 
 | Type | Mechanism |

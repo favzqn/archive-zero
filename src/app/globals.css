@@ -13,6 +13,7 @@
   --mainframe: #d5a65d;
   --web: #8dafc8;
   --data: #a89bb8;
+  --desk: #c9a3a3;
   --danger: #c97b6a;
 }
 
@@ -28,6 +29,7 @@
   --color-mainframe: var(--mainframe);
   --color-web: var(--web);
   --color-data: var(--data);
+  --color-desk: var(--desk);
   --color-danger: var(--danger);
   --font-sans: var(--font-plex-sans);
   --font-mono: var(--font-plex-mono);

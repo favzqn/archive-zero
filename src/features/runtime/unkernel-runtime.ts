@@ -89,6 +89,9 @@ export class UnkernelRuntime implements ExhibitRuntime {
       const opts: CreateKernelOptions = {
         distro: config.distroUrl,
         memoryMiB: config.memoryMb,
+        // Framebuffer screen for the Screen tab: any exhibit can run GUI
+        // programs (Xorg on kwfb); idle while no client opens /dev/fb0.
+        display: { width: 800, height: 600 },
         disks: [{ kind: "data", template: "bundled", name: config.diskName }],
         onProgress: (p) => this.#onProgress(p),
         ...(config.mounts ? { mounts: config.mounts as CreateKernelOptions["mounts"] } : {}),
@@ -165,15 +168,15 @@ export class UnkernelRuntime implements ExhibitRuntime {
     if (check.exitCode === 0) return;
 
     // Packages install into system paths → root.
-    const apk = await vm.exec(
-      "sh",
-      [
-        "-c",
-        "if ls /mnt/exhibit/apks/*.apk >/dev/null 2>&1; then " +
-          "apk add --no-network --allow-untrusted /mnt/exhibit/apks/*.apk; fi",
-      ],
-      { user: "root" },
-    );
+    const install =
+      config.installMode === "extract"
+        ? // Untar every package straight into /; skips apk's dependency solver
+          // (and the closure's optional heavies, which fetch-apks drops).
+          "for f in /mnt/exhibit/apks/*.apk; do " +
+          "tar -xzf \"$f\" -C / --exclude '.*' || exit 1; done"
+        : "if ls /mnt/exhibit/apks/*.apk >/dev/null 2>&1; then " +
+          "apk add --no-network --allow-untrusted /mnt/exhibit/apks/*.apk; fi";
+    const apk = await vm.exec("sh", ["-c", install], { user: "root" });
     if (apk.exitCode !== 0) {
       throw new Error(
         `Offline package install failed (exit ${apk.exitCode}): ${apk.stderr.slice(0, 500)}`,
@@ -282,6 +285,46 @@ export class UnkernelRuntime implements ExhibitRuntime {
 
   async fetchGuest(url: string, init?: RequestInit): Promise<Response> {
     return this.#requireVm().fetch(url, init);
+  }
+
+  async readFrame() {
+    const vm = this.#vm;
+    if (!vm) return null;
+    const f = await vm.readFrame();
+    return f ? { width: f.width, height: f.height, data: f.data } : null;
+  }
+
+  inputOpen(): boolean {
+    return this.#vm?.evdev?.keyboardOpen ?? false;
+  }
+
+  sendDomKey(domCode: string, down: boolean): void {
+    const ev = this.#vm?.evdev;
+    if (!ev?.keyboardOpen || !this.#sdk) return;
+    const code = this.#sdk.domCodeToLinux(domCode);
+    if (code !== undefined) ev.key(code, down);
+  }
+
+  sendDomButton(domButton: number, down: boolean): void {
+    const ev = this.#vm?.evdev;
+    if (!ev || !this.#sdk) return;
+    const code = this.#sdk.domButtonToLinux(domButton);
+    if (code !== undefined) ev.button(code, down);
+  }
+
+  sendPointerTo(x: number, y: number): void {
+    this.#vm?.evdev?.moveTo(
+      Math.min(1, Math.max(0, x)),
+      Math.min(1, Math.max(0, y)),
+    );
+  }
+
+  sendWheel(clicks: number): void {
+    this.#vm?.evdev?.wheel(clicks);
+  }
+
+  releaseInput(): void {
+    this.#vm?.evdev?.releaseAll();
   }
 
   #cleanup(): void {

@@ -37,12 +37,21 @@ export interface RuntimeStats {
   blockWrites: number;
 }
 
+/** A framebuffer frame from the guest display (RGBA). */
+export interface RuntimeFrame {
+  width: number;
+  height: number;
+  data: Uint8ClampedArray;
+}
+
 export interface BootConfig {
   diskName: string;
   memoryMb: number;
   distroUrl: string;
   /** Guest path → object tree of files (setup script, .apk packages). */
   mounts?: Record<string, unknown>;
+  /** How mounted .apk packages are installed on first boot. */
+  installMode?: "apk" | "extract";
   /** Shell snippet run once on first boot (after package install). */
   setupScript?: string;
   setupMarker: string;
@@ -62,4 +71,18 @@ export interface ExhibitRuntime {
   onStatus(listener: (status: RuntimeStatus) => void): () => void;
   /** HTTP to the guest's loopback through vsock (preview + custom checks). */
   fetchGuest(url: string, init?: RequestInit): Promise<Response>;
+  /** Latest guest framebuffer frame, or null while no program draws. */
+  readFrame(): Promise<RuntimeFrame | null>;
+  /** True while a guest program (e.g. Xorg) holds the keyboard/mouse devices. */
+  inputOpen(): boolean;
+  /** Forward a DOM keyboard event; no-op until a program grabs the input. */
+  sendDomKey(domCode: string, down: boolean): void;
+  /** Forward a DOM mouse button (0 = left, 1 = middle, 2 = right). */
+  sendDomButton(domButton: number, down: boolean): void;
+  /** Move the guest pointer to normalized display coordinates (0..1). */
+  sendPointerTo(x: number, y: number): void;
+  /** Wheel clicks: positive = up, negative = down. */
+  sendWheel(clicks: number): void;
+  /** Release every key the guest believes is held (panel blur). */
+  releaseInput(): void;
 }

@@ -18,7 +18,7 @@ interface WorkstationState {
   validation: ValidationUi | null;
   /** Bumped to remount xterm after reset. */
   terminalKey: number;
-  tab: "terminal" | "preview";
+  tab: "terminal" | "screen" | "preview";
   setStatus: (s: RuntimeStatus) => void;
   setCompleted: (list: string[]) => void;
   markCompleted: (missionId: string) => void;
@@ -27,7 +27,7 @@ interface WorkstationState {
   setChecking: (b: boolean) => void;
   setValidation: (v: ValidationUi | null) => void;
   bumpTerminal: () => void;
-  setTab: (t: "terminal" | "preview") => void;
+  setTab: (t: "terminal" | "screen" | "preview") => void;
 }
 
 export const useWorkstation = create<WorkstationState>((set) => ({

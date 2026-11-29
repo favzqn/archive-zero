@@ -67,6 +67,7 @@ const raw: TimelineMilestone[] = [
     detail:
       "The IBM PC (1981), the Macintosh (1984) and cheap Unix workstations moved computing from machine rooms to desks. The command line survived inside GUIs; terminals never really left.",
     source: "Computer History Museum · Personal computing",
+    exhibitSlug: "graphical-desktop",
   },
   {
     id: "tl-1980s-mfg",

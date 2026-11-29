@@ -88,6 +88,12 @@ export const ExhibitRuntimeSchema = z.object({
   diskName: z.string(),
   /** Offline .apk packages installed at first boot (runtime/apks/<slug>/). */
   packages: z.array(z.string()).default([]),
+  /**
+   * "apk" resolves the closure with apk's solver; "extract" untars packages
+   * straight into / (used when the closure carries optional heavies like
+   * mesa's LLVM that no exhibit loads).
+   */
+  installMode: z.enum(["apk", "extract"]).default("apk"),
   /** Shell script run once on first boot, guarded by a marker on the data disk. */
   setupScript: z.string().optional(),
 });
@@ -123,7 +129,7 @@ export const ExhibitSchema = z.object({
   missions: z.array(MissionSchema),
   references: z.array(HistoricalReferenceSchema),
   status: z.enum(["available", "coming-soon"]),
-  accent: z.enum(["unix", "mainframe", "web", "data"]),
+  accent: z.enum(["unix", "mainframe", "web", "data", "desk"]),
 });
 export type Exhibit = z.infer<typeof ExhibitSchema>;
 

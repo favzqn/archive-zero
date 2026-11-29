@@ -79,7 +79,7 @@ const missions: MissionInput[] = [
     estimatedMinutes: 6,
     instructions: [
       "Make sure your server is up: `curl -sI http://127.0.0.1:8000/` returns 200. If not: `cd ~/web && python3 -m http.server 8000 &`",
-      "Open the **Preview** panel in the workstation (right side). It reaches the guest's loopback through the kernel's vsock bridge, with no guest network involved.",
+      "Open the Preview panel in the workstation (right side). It reaches the guest's loopback through the kernel's vsock bridge, with no guest network involved.",
       "You should see your `index.html` rendered exactly as a 1991 browser would fetch it: one GET, one response.",
       "Click your link to `info.cern.ch`. External links open in a new tab of the museum, not inside the guest.",
       "Edit the page (`vi ~/web/index.html`), save, and refresh the preview. Static serving needs no rebuild.",

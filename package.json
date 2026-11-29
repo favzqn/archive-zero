@@ -12,7 +12,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "prepare:distro": "node scripts/prepare-distro.mjs",
-    "prepare:apks": "node scripts/fetch-apks.mjs birth-of-the-web python3 curl && node scripts/fetch-apks.mjs mainframe-ledger gnucobol gcc && node scripts/fetch-apks.mjs relational-model sqlite",
+    "prepare:apks": "node scripts/fetch-apks.mjs birth-of-the-web python3 curl && node scripts/fetch-apks.mjs mainframe-ledger gnucobol gcc && node scripts/fetch-apks.mjs relational-model sqlite && node scripts/fetch-apks.mjs graphical-desktop xorg-server xf86-video-fbdev xf86-input-evdev xterm twm xsetroot --drop=llvm,spirv",
     "postinstall": "node scripts/prepare-distro.mjs",
     "test": "vitest run",
     "test:e2e": "playwright test"

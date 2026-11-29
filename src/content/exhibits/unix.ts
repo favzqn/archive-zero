@@ -126,7 +126,7 @@ const missions: MissionInput[] = [
     estimatedMinutes: 10,
     instructions: [
       "A log file was generated for you at `~/exhibit-04/app.log`. Look at it: `head ~/exhibit-04/app.log`, then `wc -l`.",
-      "It mixes ERROR, WARN and INFO lines. Your question: **which five ERROR types occur most often?**",
+      "It mixes ERROR, WARN and INFO lines. Your question: which five ERROR types occur most often?",
       "Extract only the ERROR types: `grep ERROR ~/exhibit-04/app.log | awk '{print $2}'`.",
       "Count and sort them: pipe into `sort | uniq -c | sort -rn`.",
       "Keep the top five with `head -5`, strip the counts with `awk '{print $2}'`, and write the result to `~/exhibit-04/top-errors.txt`: exactly five lines, one type per line, no header.",

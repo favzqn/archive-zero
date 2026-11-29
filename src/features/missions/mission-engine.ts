@@ -52,6 +52,59 @@ export const customChecks: Record<string, CustomCheck> = {
   },
 };
 
+/** Count RGBA pixels matching pred. */
+const countPixels = (
+  data: Uint8ClampedArray,
+  pred: (r: number, g: number, b: number) => boolean,
+): number => {
+  let n = 0;
+  for (let i = 0; i < data.length; i += 4) {
+    if (pred(data[i], data[i + 1], data[i + 2])) n++;
+  }
+  return n;
+};
+
+/** Read frames with retries while X repaints (readFrame waits for fresh frames). */
+async function frameCheck(
+  rt: ExhibitRuntime,
+  pred: (r: number, g: number, b: number) => boolean,
+  threshold: number,
+  label: string,
+): Promise<{ ok: boolean; detail: string }> {
+  let last = -1;
+  for (let i = 0; i < 30; i++) {
+    const f = await rt.readFrame();
+    if (f) {
+      last = countPixels(f.data, pred);
+      if (last >= threshold) return { ok: true, detail: `${last} ${label}` };
+    }
+    await new Promise((r) => setTimeout(r, 400));
+  }
+  // Diagnose: is the display server even running?
+  let xState = "unknown";
+  try {
+    const p = await rt.execute("sh", ["-c", "pidof Xorg >/dev/null && echo up || echo down"]);
+    xState = p.stdout.trim() || "unknown";
+  } catch { /* runtime gone */ }
+  return {
+    ok: false,
+    detail:
+      last < 0
+        ? `no frame from the guest display (X: ${xState})`
+        : `${last} ${label}, need ${threshold} (X: ${xState})`,
+  };
+}
+
+/** GUI custom checks (exhibit graphical-desktop): pixel-level guest state. */
+const guiChecks: Record<string, CustomCheck> = {
+  // X + a client window drawn: bright pixels on the black root.
+  "x-display": (rt) =>
+    frameCheck(rt, (r, g, b) => r + g + b > 60, 20000, "lit pixels"),
+  // xsetroot -solid navy: blue-dominant root pixels.
+  "x-root-color": (rt) =>
+    frameCheck(rt, (r, g, b) => b > 90 && b > r + 40 && b > g + 20, 5000, "blue pixels"),
+};
+
 /** Shell-quote a string as a POSIX single-quoted literal. */
 const shq = (s: string): string => `'${s.replace(/'/g, `'\\''`)}'`;
 
@@ -120,7 +173,7 @@ async function runCheck(
       };
     }
     case "custom": {
-      const fn = customChecks[v.configuration.check];
+      const fn = customChecks[v.configuration.check] ?? guiChecks[v.configuration.check];
       if (!fn) return { ok: false, detail: `Unknown check "${v.configuration.check}"` };
       const r = await fn(rt, v.configuration);
       return { ok: r.ok, detail: r.detail };

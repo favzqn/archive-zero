@@ -21,6 +21,7 @@ import { TerminalPanel } from "./terminal-panel";
 import { MissionSidebar } from "./mission-sidebar";
 import { ContextPanel } from "./context-panel";
 import { PreviewPanel } from "./preview-panel";
+import { ScreenPanel } from "./screen-panel";
 
 const BUSY_STATES = new Set(["checking", "downloading", "booting", "initializing"]);
 
@@ -98,6 +99,7 @@ function WorkstationInner({ exhibit }: { exhibit: Exhibit }) {
         memoryMb: exhibit.runtime.memoryMb,
         distroUrl: "/distro/alpine.erofs",
         mounts,
+        installMode: exhibit.runtime.installMode,
         setupScript: exhibit.runtime.setupScript,
         setupMarker: `/home/user/.az-setup-${exhibit.slug}`,
       });
@@ -227,6 +229,17 @@ function WorkstationInner({ exhibit }: { exhibit: Exhibit }) {
             </button>
             <button
               type="button"
+              onClick={() => setTab("screen")}
+              className={`px-3 py-1.5 font-mono text-[11px] ${
+                tab === "screen"
+                  ? "border-b-2 border-gold text-foreground"
+                  : "text-muted hover:text-foreground"
+              }`}
+            >
+              Screen
+            </button>
+            <button
+              type="button"
               onClick={() => setTab("preview")}
               className={`px-3 py-1.5 font-mono text-[11px] ${
                 tab === "preview"
@@ -294,6 +307,8 @@ function WorkstationInner({ exhibit }: { exhibit: Exhibit }) {
                   </p>
                 </div>
               )
+            ) : tab === "screen" ? (
+              <ScreenPanel runtime={rt} ready={showTerminal} />
             ) : (
               <PreviewPanel ready={showTerminal} />
             )}

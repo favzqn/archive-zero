@@ -46,6 +46,13 @@ function stubRuntime(
     getStatus: () => ({ state: "ready", message: "ready" }),
     onStatus: () => () => {},
     fetchGuest: async () => new Response("", { status: 404 }),
+    readFrame: async () => null,
+    inputOpen: () => false,
+    sendDomKey: () => {},
+    sendDomButton: () => {},
+    sendPointerTo: () => {},
+    sendWheel: () => {},
+    releaseInput: () => {},
   };
 }
 
