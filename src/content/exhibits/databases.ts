@@ -290,9 +290,9 @@ const raw: ExhibitInput[] = [
       },
       {
         id: "ref-codd-ibm",
-        title: "E. F. Codd, inventor of the relational model",
-        organization: "IBM Research",
-        url: "https://research.ibm.com/people/e-f-codd",
+        title: "Edgar F. Codd",
+        organization: "IBM",
+        url: "https://www.ibm.com/history/edgar-codd",
         referenceType: "archive",
       },
       {

@@ -2,6 +2,8 @@
 
 **Explore the machines that built the digital world.**
 
+![ARCHIVE.ZERO landing page with a live terminal transcript from the Unix exhibit](docs/images/landing.png)
+
 ARCHIVE.ZERO is an interactive computing museum. Five exhibits, each one a
 working Linux environment that boots in your browser through
 [Unkernel](https://github.com/pithings/unkernel) (a real Linux kernel compiled
@@ -89,6 +91,15 @@ The preview bridge is adapted from unkernel's MIT service worker. The guest's
 `python3 -m http.server 8000` is reached through `vm.fetch()` over vsock, with
 no guest network involved.
 
+## Screenshots
+
+| | |
+| --- | --- |
+| ![Archive explorer with five exhibits](docs/images/archive.png) | ![Exhibit detail page](docs/images/exhibit-detail.png) |
+| **Archive** — search and filter the collection | **Exhibit pages** — history, missions, references |
+| ![X.Org rendering in the Screen tab](docs/images/workstation-screen.png) | |
+| **Workstation** — X.Org + xterm + twm on the guest framebuffer, rendered in the Screen tab | |
+
 ## Documentation
 
 - [`docs/unkernel-integration-research.md`](docs/unkernel-integration-research.md): verified SDK capabilities, browser requirements, risks
@@ -106,7 +117,7 @@ local dev tool and keep secrets out of it.
 
 ## Licenses
 
-MIT for this application's code. Third-party: Unkernel (GPL-2.0 kernel, MIT
+[MIT](LICENSE) for this application's code. Third-party: Unkernel (GPL-2.0 kernel, MIT
 SDK), Alpine Linux packages, GnuCOBOL (GPL-3.0), Python (PSF), xterm.js (MIT),
 fonts under the SIL Open Font License. The preview service worker derives from
 unkernel's MIT `vm-sw.js`. The About page carries the full attribution.

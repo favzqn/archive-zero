@@ -18,7 +18,7 @@ const missions: MissionInput[] = [
     instructions: [
       "Create `~/web/index.html` with `cat > ~/web/index.html` and type (finish with Ctrl-D):",
       "`<!doctype html>` then `<html><head><meta charset=\"utf-8\"><title>My First Page</title></head><body>`",
-      "Add an `<h1>` heading, a `<p>` paragraph, and an `<a href=\"https://info.cern.ch\">a link to the first web server</a>`.",
+      "Add an `<h1>` heading, a `<p>` paragraph, and an `<a href=\"http://info.cern.ch\">a link to the first web server</a>`.",
       "Close with `</body></html>`.",
       "Verify the structure: `grep -c '<h1>' ~/web/index.html` and `tail ~/web/index.html`.",
       "This is what view-source saw in 1991: plain text, no build step, no framework.",
@@ -30,7 +30,7 @@ const missions: MissionInput[] = [
     ],
     hints: [
       { level: 1, content: "Every page needs: doctype, html, head (with title), body (with content). The browser is remarkably forgiving; the validator is not." },
-      { level: 2, content: "A complete skeleton: `<!doctype html><html><head><title>X</title></head><body><h1>X</h1><p>Y</p><a href=\"https://info.cern.ch\">link</a></body></html>`" },
+      { level: 2, content: "A complete skeleton: `<!doctype html><html><head><title>X</title></head><body><h1>X</h1><p>Y</p><a href=\"http://info.cern.ch\">link</a></body></html>`" },
     ],
     validation: [
       { type: "file", configuration: { path: "/home/user/web/index.html", contains: "</html>" } },
@@ -228,16 +228,16 @@ const raw: ExhibitInput[] = [
       },
       {
         id: "ref-w3c-history",
-        title: "A Little History of the World Wide Web",
+        title: "The 1989 hypertext project archive",
         organization: "W3C",
-        url: "https://www.w3.org/History/1989/hypertext/WWW/TheProject.html",
+        url: "https://www.w3.org/History/1989/",
         referenceType: "archive",
       },
       {
         id: "ref-first-web-server",
         title: "The first web server (info.cern.ch)",
         organization: "CERN",
-        url: "https://info.cern.ch/",
+        url: "http://info.cern.ch/",
         referenceType: "archive",
       },
     ],

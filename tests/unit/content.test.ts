@@ -43,7 +43,7 @@ describe("content", () => {
     for (const e of exhibits) {
       expect(eras.some((era) => era.id === e.eraId)).toBe(true);
       expect(e.references.length).toBeGreaterThan(0);
-      for (const r of e.references) expect(r.url).toMatch(/^https:\/\//);
+      for (const r of e.references) expect(r.url).toMatch(/^https?:\/\//);
     }
     expect(exhibitBySlug("unix-machine")?.title).toBe("The Unix Machine");
     expect(exhibitBySlug("nope")).toBeUndefined();

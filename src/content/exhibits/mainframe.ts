@@ -268,9 +268,9 @@ const raw: ExhibitInput[] = [
     references: [
       {
         id: "ref-cobol-spec",
-        title: "CODASYL COBOL Report (1960)",
-        organization: "CODASYL / Computer History Museum",
-        url: "https://computerhistory.org/blog/cobol/",
+        title: "Timeline of Computer History: 1959",
+        organization: "Computer History Museum",
+        url: "https://www.computerhistory.org/timeline/1959/",
         publicationYear: 1960,
         referenceType: "primary-source",
       },
@@ -283,9 +283,9 @@ const raw: ExhibitInput[] = [
       },
       {
         id: "ref-ibm-360",
-        title: "IBM System/360",
-        organization: "Computer History Museum",
-        url: "https://computerhistory.org/collections/catalog/102734866",
+        title: "The IBM System/360",
+        organization: "IBM",
+        url: "https://www.ibm.com/history/system-360",
         referenceType: "archive",
       },
       {

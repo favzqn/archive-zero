@@ -222,9 +222,9 @@ const raw: ExhibitInput[] = [
       },
       {
         id: "ref-mac-1984",
-        title: "The Macintosh introduction",
-        organization: "Apple Newsroom archive",
-        url: "https://www.apple.com/newsroom/1984/01/24The-Macintosh-Introduction/",
+        title: "Timeline of Computer History: 1984",
+        organization: "Computer History Museum",
+        url: "https://www.computerhistory.org/timeline/1984/",
         publicationYear: 1984,
         referenceType: "primary-source",
       },
