@@ -18,6 +18,22 @@
    detail are static. The kernel starts only when the visitor presses
    *Launch environment* on the workstation.
 
+Who calls whom at runtime:
+
+```mermaid
+graph LR
+    UI[Workstation UI] --> RT["ExhibitRuntime interface"]
+    RT --> UN[UnkernelRuntime adapter]
+    UN --> SDK["unkernel/web"]
+    SDK --> KW[Linux kernel in a Web Worker]
+    UI --> ME[Mission engine]
+    ME --> RT
+    UI --> PR[Preview relay]
+    PR -->|vm.fetch over vsock| RT
+    UI --> PG[Progress store]
+    PG --> IDB[(IndexedDB)]
+```
+
 ## Runtime lifecycle
 
 ```
@@ -25,6 +41,26 @@ idle → checking → downloading → booting → initializing → ready ⇄ run
                                                      ↕ sync: syncing
                                           stopping → stopped
                                           any → error
+```
+
+```mermaid
+stateDiagram-v2
+    [*] --> idle
+    idle --> checking: launch
+    checking --> downloading
+    downloading --> booting
+    booting --> initializing
+    initializing --> ready
+    ready --> running: command in flight
+    running --> ready
+    ready --> syncing: Save
+    syncing --> ready
+    ready --> stopping: Reset
+    stopping --> stopped
+    checking --> error: unsupported browser
+    booting --> error: boot failure
+    error --> idle: relaunch
+    stopped --> idle: relaunch
 ```
 
 - `checkSupport()` gates everything; failures land in `error` with the SDK's
@@ -66,6 +102,20 @@ iframe → /vm/<vmId>/<port>/<path>
    → service worker relays {kw-vm-fetch} + MessagePort to open pages
    → page owning <vmId> answers accept → head → chunk… → end via vm.fetch()
    → Response streams back into the iframe
+```
+
+```mermaid
+sequenceDiagram
+    participant F as Preview iframe
+    participant S as Service worker
+    participant P as Page holding the kernel
+    participant G as Guest port 8000
+    F->>S: GET /vm/id/8000/
+    S->>P: relay over a MessagePort
+    P->>G: HTTP request over vsock
+    G-->>P: status, headers, body
+    P-->>S: head, chunks, end
+    S-->>F: streamed Response
 ```
 
 Root-relative subresource requests of preview documents are relayed the same

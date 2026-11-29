@@ -113,7 +113,25 @@ Content lives in `src/content/exhibits/*.ts` and is zod-validated at load.
 | `command` | exit-code equality (e.g. guard scripts) |
 | `output` | exit 0 + substring or regex match on stdout+stderr |
 | `script` | executed directly by path (requires execute permission) |
-| `custom` | named check in `mission-engine.ts` (`preview-8000`, `mini-site`) |
+| `custom` | named check in `mission-engine.ts` (`preview-8000`, `mini-site`, `x-display`, `x-root-color`) |
+
+```mermaid
+flowchart LR
+    A[Check mission] --> B[validateMission]
+    B --> C{validation strategy}
+    C -->|file| D["test -f, grep -qF"]
+    C -->|command| E[compare exit code]
+    C -->|output| F[match stdout]
+    C -->|script| G[execute by path]
+    C -->|custom| H["vm.fetch, framebuffer pixels"]
+    D --> I{every check passes}
+    E --> I
+    F --> I
+    G --> I
+    H --> I
+    I -->|yes| J[Mark complete in IndexedDB]
+    I -->|no| K[Report the failing checks]
+```
 
 All checks run against the live guest; failures report which check failed and
 why. Hints are progressive (level 1, 2) and cost nothing.

@@ -83,6 +83,21 @@ Boot sequence: `checkSupport()` → `createKernel({ worker: true, distro, disks:
 `apk add --no-network` and the exhibit setup script as the `user` account,
 guarded by a marker file so later boots skip it.
 
+```mermaid
+flowchart TD
+    A[Launch environment] --> B{checkSupport passes}
+    B -->|JSPI missing| E[Error with the SDK diagnostics]
+    B -->|ok| C[Stage setup script and apk files]
+    C --> D["createKernel: worker, distro, data disk, display"]
+    D --> F{Marker file exists}
+    F -->|yes, later boots| J[Environment ready]
+    F -->|no, first boot| G["Install packages as root: apk add or tar"]
+    G --> H["Run setup.sh as user so HOME is /home/user"]
+    H --> I[Touch the marker file]
+    I --> J
+    J --> K[Terminal replays console output since boot]
+```
+
 Missions validate against guest state: files must exist, commands must exit
 zero, output must match, HTTP endpoints must answer. A button press proves
 nothing on its own.
